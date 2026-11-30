@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telefones - Herboflora</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .popup-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      border-top: 5px solid #1E5128;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .popup-header img {
+      width: 115px;
+      height: auto;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(23%) sepia(19%) saturate(1413%) hue-rotate(84deg) brightness(93%) contrast(88%);
+    }
+
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: #888888;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-close:hover {
+      background-color: #f3f3f3;
+      color: #333333;
+    }
+
+    .popup-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .unidade-box {
+      background-color: #f8faf8;
+      border: 1px solid #dce6de;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .unidade-titulo {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #555555;
+      margin-bottom: 8px;
+    }
+
+    .telefone-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .link-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 21px;
+      font-weight: bold;
+      color: #1E5128;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .link-tel:hover {
+      text-decoration: underline;
+    }
+
+    .link-tel svg {
+      width: 20px;
+      height: 20px;
+      fill: #1E5128;
+      flex-shrink: 0;
+    }
+
+    .btn-copiar {
+      background-color: #1E5128;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      flex-shrink: 0;
+    }
+
+    .btn-copiar:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="popup-card">
+    <div class="popup-header">
+      <img src="https://i.postimg.cc/zv2TpRb0/01-logo-herboflora.png" alt="Herboflora" />
+      <button type="button" class="btn-close" title="Fechar" onclick="window.close()">&times;</button>
+    </div>
+
+    <div class="popup-body">
+      <!-- FÁBRICA - MG -->
+      <div class="unidade-box">
+        <div class="unidade-titulo">Fábrica &bull; Machado - MG</div>
+        <div class="telefone-linha">
+          <a href="tel:+553532956331" class="link-tel" title="Ligar para Fábrica MG">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            (35) 3295-6331
+          </a>
+          <button type="button" class="btn-copiar" onclick="copiarNumero('(35) 3295-6331', this)">Copiar</button>
+        </div>
+      </div>
+
+      <!-- ESCRITÓRIO - SP -->
+      <div class="unidade-box">
+        <div class="unidade-titulo">Escritório &bull; São Paulo - SP</div>
+        <div class="telefone-linha">
+          <a href="tel:+551132563933" class="link-tel" title="Ligar para Escritório SP">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            (11) 3256-3933
+          </a>
+          <button type="button" class="btn-copiar" onclick="copiarNumero('(11) 3256-3933', this)">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copiarNumero(numero, botao) {
+      navigator.clipboard.writeText(numero).then(() => {
+        const textoOriginal = botao.textContent;
+        botao.textContent = 'Copiado!';
+        setTimeout(() => { botao.textContent = textoOriginal; }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
