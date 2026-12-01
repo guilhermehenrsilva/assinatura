@@ -170,14 +170,12 @@ function extractBodyContent(htmlString) {
 
 function getFormValues() {
     return {
-        nome: document.getElementById('input-nome')?.value.trim() || 'NOME DO COLABORADOR',
-        cargo: document.getElementById('input-cargo')?.value.trim() || 'Cargo',
-        telefone: document.getElementById('input-telefone')?.value.trim() || '',
-        email: document.getElementById('input-email')?.value.trim() || '',
-        site: document.getElementById('input-site')?.value.trim() || '',
-        endereco: document.getElementById('input-endereco')?.value.trim() || '',
-        logoSize: parseInt(document.getElementById('input-logo-size')?.value, 10) || 140,
-        fontSize: parseInt(document.getElementById('input-font-size')?.value, 10) || 19
+        nome: (document.getElementById('input-nome').value || 'NOME DO COLABORADOR').toUpperCase(),
+        cargo: (document.getElementById('input-cargo').value || 'Cargo').toUpperCase(),
+        telefone: '',
+        email: document.getElementById('input-email').value,
+        logoSize: parseInt(document.getElementById('input-logo-size').value) || 140,
+        fontSize: parseInt(document.getElementById('input-font-size').value) || 19
     };
 }
 
