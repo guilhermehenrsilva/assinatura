@@ -5,7 +5,25 @@
 
 const MODELO_EXCLUSIVO = '11';
 
+function formatarNomeTitleCase(texto) {
+    if (!texto) return '';
+    const preposicoes = ['de', 'da', 'do', 'dos', 'das', 'e'];
+    return texto
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .map((palavra, index) => {
+            if (index > 0 && preposicoes.includes(palavra)) {
+                return palavra;
+            }
+            return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+        })
+        .join(' ');
+}
+
 function getHTML(modelo, nome, cargo, telefone, email, site, endereco = '', logoSize = 140, fontSize = 19) {
+    const nomeFormatado = formatarNomeTitleCase(nome);
+    const cargoFormatado = formatarNomeTitleCase(cargo);
     const rawPhone = telefone ? telefone.replace(/\D/g, '') : '';
     const linkMapaReal = "https://assinatura-virid-phi.vercel.app/endereco.html";
     const logoVerdeUrl = "https://i.postimg.cc/zv2TpRb0/01-logo-herboflora.png";
@@ -109,8 +127,8 @@ email: (() => {
     <td width="1" bgcolor="#4F4F4F" style="width:1px; background-color:#4F4F4F; font-size:0; line-height:0; padding:0;">&nbsp;</td>
     <!-- Dados do Colaborador -->
     <td valign="middle" style="padding:15px 28px 15px 20px;">
-      <div style="font-size:${fontSize}px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#1E5128;">${nome}</div>
-      <div style="font-size:${cargoSize}px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#333333; margin-bottom:8px;">${cargo}</div>
+      <div style="font-size:${fontSize}px; font-weight:bold; letter-spacing:1px; color:#1E5128;">${nomeFormatado}</div>
+      <div style="font-size:${cargoSize}px; font-weight:bold; letter-spacing:1px; color:#333333; margin-bottom:8px;">${cargoFormatado}</div>
     </td>
   </tr>
   <!-- Faixa Verde Fina na Base -->
@@ -118,9 +136,9 @@ email: (() => {
     <td colspan="3" bgcolor="#1E5128" style="padding:4px 20px;">
       <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         <tr>
-                    <!-- Ícone Telefone (sempre visível) -->
+          <!-- Ícone Telefone (sempre visível) -->
           <td style="padding-right:10px; font-size:0; line-height:0;">
-            <a href="https://assinatura-virid-phi.vercel.app/telefone.html?nome=${encodeURIComponent(nome)}&tel=${encodeURIComponent(telefone)}" target="_blank" title="Telefone${telefone ? ': ' + telefone : ''}" style="text-decoration:none;">
+            <a href="https://assinatura-virid-phi.vercel.app/telefone.html?nome=${encodeURIComponent(nomeFormatado)}&tel=${encodeURIComponent(telefone)}" target="_blank" title="Telefone${telefone ? ': ' + telefone : ''}" style="text-decoration:none;">
               ${iconImg('branco', 'telefone', 22)}
             </a>
           </td>
@@ -169,13 +187,19 @@ function extractBodyContent(htmlString) {
 }
 
 function getFormValues() {
+    const nomeInput = document.getElementById('input-nome') ? document.getElementById('input-nome').value : '';
+    const cargoInput = document.getElementById('input-cargo') ? document.getElementById('input-cargo').value : '';
+    const emailInput = document.getElementById('input-email') ? document.getElementById('input-email').value : '';
+    const logoInput = document.getElementById('input-logo-size') ? document.getElementById('input-logo-size').value : 200;
+    const fontInput = document.getElementById('input-font-size') ? document.getElementById('input-font-size').value : 19;
+
     return {
-        nome: (document.getElementById('input-nome').value || 'NOME DO COLABORADOR').toUpperCase(),
-        cargo: (document.getElementById('input-cargo').value || 'Cargo').toUpperCase(),
+        nome: formatarNomeTitleCase(nomeInput || 'Nome do Colaborador'),
+        cargo: formatarNomeTitleCase(cargoInput || 'Cargo'),
         telefone: '',
-        email: document.getElementById('input-email').value,
-        logoSize: parseInt(document.getElementById('input-logo-size').value) || 140,
-        fontSize: parseInt(document.getElementById('input-font-size').value) || 19
+        email: emailInput,
+        logoSize: parseInt(logoInput, 10) || 200,
+        fontSize: parseInt(fontInput, 10) || 19
     };
 }
 
