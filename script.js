@@ -7,7 +7,7 @@ const MODELO_EXCLUSIVO = '11';
 
 function getHTML(modelo, nome, cargo, telefone, email, site, endereco = '', logoSize = 140, fontSize = 19) {
     const rawPhone = telefone ? telefone.replace(/\D/g, '') : '';
-    const linkMapaReal = "https://maps.app.goo.gl/bVMb2KYQ15XVLiFt9";
+    const linkMapaReal = "https://assinatura-virid-phi.vercel.app/endereco.html";
     const logoVerdeUrl = "https://i.postimg.cc/zv2TpRb0/01-logo-herboflora.png";
 
     const siteUrl = site
